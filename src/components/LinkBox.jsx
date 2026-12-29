@@ -265,7 +265,7 @@ function LinkBox() {
   return (
     <div className="p-6 max-w-2xl mx-auto space-y-8">
       <div className="text-center space-y-1">
-        <h2 className="text-3xl font-bold tracking-tight bg-gradient-to-r from-pink-500 to-purple-500 bg-clip-text text-transparent">
+        <h2 className="text-3xl font-bold tracking-tight">
           Focus Schedule
         </h2>
         <p className="text-sm text-slate-500 font-medium">Manage your distractions</p>
@@ -290,7 +290,7 @@ function LinkBox() {
         />
         <button
           onClick={addRule}
-          className="p-3 bg-gradient-to-r from-pink-500 to-purple-500 text-white rounded-xl hover:shadow-lg hover:scale-105 transition-all duration-300 active:scale-95"
+          className="p-3 bg-[var(--text-color)] text-white rounded-xl hover:shadow-lg hover:scale-105 transition-all duration-300 active:scale-95"
         >
           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M12 4v16m8-8H4" />
@@ -482,10 +482,10 @@ function GroupItem({ group, onDelete, onUpdateSchedule, onRemoveSite, frictionPo
   const [showSchedule, setShowSchedule] = useState(false);
 
   return (
-    <div className="relative p-4 border border-pink-200 rounded-xl bg-gradient-to-br from-pink-50/50 to-white shadow-sm hover:shadow-md transition-all duration-300">
+    <div className="relative p-4 border border-pink-200 rounded-xl bg-white shadow-sm hover:shadow-md transition-all duration-300">
       <div className="flex justify-between items-center mb-3">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-pink-500 to-rose-400 flex items-center justify-center text-white shadow-pink-200 shadow-lg">
+          <div className="w-10 h-10 rounded-lg bg-[var(--text-color)] flex items-center justify-center text-white shadow-pink-200 shadow-lg">
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
             </svg>

@@ -13,6 +13,12 @@ body {
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
 }
 
+/* Box behind the waifu / idol / custom pickers: the theme color, lightened */
+.theme-panel {
+  background-color: color-mix(in srgb, var(--theme-bg, #FFD1DC) 50%, white);
+  transition: background-color 0.3s ease;
+}
+
 h1, h2, h3, h4, h5, h6 {
   color: var(--text-color);
   transition: color 0.3s ease;

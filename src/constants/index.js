@@ -54,6 +54,13 @@ import wonhee from "../assets/kpop/wonhee.jpeg";
 import yeonjun from "../assets/kpop/yeonjun.jpeg";
 import yunah from "../assets/kpop/yunah.jpeg";
 import yunjin from "../assets/kpop/yunjin.jpeg";
+import infinite from "../assets/kpop/infinite.jpeg";
+import sungkyu from "../assets/kpop/sungkyu.jpg";
+import dongwoo from "../assets/kpop/dongwoo.jpg";
+import woohyun from "../assets/kpop/woohyun.jpg";
+import sungyeol from "../assets/kpop/sungyeol.jpg";
+import myungsoo from "../assets/kpop/myungsoo.jpg";
+import sungjong from "../assets/kpop/sungjong.jpg";
 
 const waifus = [
   { icon: ai, id: 0 },
@@ -108,6 +115,12 @@ const idols = [
     id: 6,
     name: "LE SSERAFIM",
     members: [chaewon, kazuha, sakura, yunjin, eunchae]
+  },
+  {
+    icon: infinite,
+    id: 7,
+    name: "INFINITE",
+    members: [sungkyu, dongwoo, woohyun, sungyeol, myungsoo, sungjong],
   }
 ];
 

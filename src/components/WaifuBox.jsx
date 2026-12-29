@@ -34,6 +34,7 @@ function WaifuBox() {
     document.body.style.backgroundColor = selectedColor.bg;
     document.documentElement.style.setProperty('--glow-color', selectedColor.glow);
     document.documentElement.style.setProperty('--text-color', selectedColor.text);
+    document.documentElement.style.setProperty('--theme-bg', selectedColor.bg);
   }, [selectedColor]);
 
   const handleTabClick = (tabIndex) => {
@@ -83,7 +84,7 @@ function WaifuBox() {
         {activeTab === 2 && "Your Focus"}
       </h1>
       <div className="w-full max-w-md mx-auto mt-10  p-4 rounded-lg">
-        <div className="flex border-b border-blue-500">
+        <div className="flex">
           <div
             className={`px-4 py-2 cursor-pointer ${activeTab === 0
               ? "border-b-2 "
@@ -112,7 +113,7 @@ function WaifuBox() {
             Custom
           </div>
         </div>
-        <div className="border rounded-b-lg">
+        <div className="border rounded-b-lg theme-panel">
           {activeTab === 0 && <WaifuTab />}
           {activeTab === 1 && <KpopTab />}
           {activeTab === 2 && <CustomTab />}
