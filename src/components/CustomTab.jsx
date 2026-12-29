@@ -103,7 +103,7 @@ function CustomTab() {
             <img
               src={image}
               alt={`Custom ${index + 1}`}
-              className={`w-24 h-24 rounded-full border-2 border-gray-300 m-2 transition-transform duration-300 ease-in-out shadow-md ${selectedImage === index ? 'selected-waifu-img' : ''
+              className={`w-24 h-24 rounded-full object-cover cursor-pointer border-2 border-gray-300 m-2 transition-transform duration-300 ease-in-out shadow-md ${selectedImage === index ? 'selected-waifu-img' : ''
                 }`}
               onClick={() => {
                 setSelectedImage(index);

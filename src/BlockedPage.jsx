@@ -1,15 +1,16 @@
 import React, { useState, useEffect } from 'react';
-import { waifus, idols } from './constants';
+import { waifus } from './constants';
+import { buildGroupList } from './utils/groups';
 
 function getRandomMemberImage(group, selectedMembers) {
+  // Ignore stale indexes (e.g. a member that was since removed)
+  const valid = (selectedMembers || []).filter(i => group.members[i]);
   // If no members are selected, return the group icon
-  if (!selectedMembers || selectedMembers.length === 0) {
+  if (valid.length === 0) {
     return group.icon;
   }
-  // Get a random index from the selected members array
-  const randomSelectedIndex = Math.floor(Math.random() * selectedMembers.length);
-  const memberIndex = selectedMembers[randomSelectedIndex];
-  return group.members[memberIndex];
+  const memberIndex = valid[Math.floor(Math.random() * valid.length)];
+  return group.members[memberIndex].image;
 }
 
 function BlockedPage() {
@@ -32,21 +33,22 @@ function BlockedPage() {
 
     // Load the active tab, waifu or idol ID, and selected members from chrome storage
     chrome.storage.local.get(
-      ['activeTab', 'waifupic', 'idolpic', 'selectedMembers', 'custompic'],
+      ['activeTab', 'waifupic', 'customWaifus', 'idolpic', 'selectedMembers', 'memberSelections', 'customGroups', 'custompic'],
       function(result) {
         const activeTab = result.activeTab !== undefined ? result.activeTab : 0;
         setActiveTab(activeTab);
 
         if (activeTab === 0 && result.waifupic !== undefined) {
           const waifuId = result.waifupic;
-          const waifu = waifus.find(w => w.id === waifuId);
+          const waifu = [...waifus, ...(result.customWaifus || [])].find(w => w.id === waifuId);
           setActiveWaifu(waifu);
         } else if (activeTab === 1 && result.idolpic !== undefined) {
-          const idolGroup = idols.find(group => group.id === result.idolpic);
+          const idolGroup = buildGroupList(result.customGroups)
+            .find(group => group.id === result.idolpic);
           if (idolGroup) {
             const randomMemberImage = getRandomMemberImage(
-              idolGroup, 
-              result.selectedMembers
+              idolGroup,
+              result.memberSelections?.[idolGroup.id] ?? result.selectedMembers
             );
             setActiveKpop(randomMemberImage);
           }
